@@ -1,0 +1,62 @@
+<div [class.dark-mode]="isDarkMode" class="theme-container">
+  <div class="card">
+    <div class="form-header">
+      <div class="header-text">
+        <div class="brand-group">
+          <mat-icon class="brand-flower">local_florist</mat-icon>
+          <h1>Fleur Lush Event</h1>
+        </div>
+        <p>Membership Registration</p>
+      </div>
+      
+      <mat-slide-toggle (change)="toggleTheme()" color="accent">
+        {{ isDarkMode ? 'Night Bloom' : 'Day Bloom' }}
+      </mat-slide-toggle>
+    </div>
+
+    <form *ngIf="!isSubmitted" [formGroup]="form" (ngSubmit)="onSubmit()">
+      <mat-form-field appearance="outline">
+        <mat-label>Full Name</mat-label>
+        <input matInput formControlName="fullName" placeholder="John Doe">
+        <mat-error *ngIf="form.get('fullName')?.invalid">Name is required</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Email Address</mat-label>
+        <input matInput formControlName="email" placeholder="email@example.com" type="email">
+        <mat-icon matSuffix>filter_vintage</mat-icon>
+        <mat-error *ngIf="form.get('email')?.invalid">Please enter a valid email address</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Date of Birth</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="dob" placeholder="MM/DD/YYYY">
+        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+        <mat-error *ngIf="form.get('dob')?.hasError('tooYoung')">Must be born in 2006 or earlier</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Password</mat-label>
+        <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password">
+        <button type="button" mat-icon-button matSuffix (click)="hidePassword = !hidePassword">
+          <mat-icon>{{hidePassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+        </button>
+        <mat-error *ngIf="form.get('password')?.invalid">
+          Must be 8+ alphanumeric characters starting with a letter.
+        </mat-error>
+      </mat-form-field>
+
+      <button mat-flat-button class="submit-btn" type="submit" [disabled]="form.invalid">
+        Register Account
+      </button>
+    </form>
+
+    <div *ngIf="isSubmitted" @fadeSlide class="success-message">
+      <mat-icon class="success-icon">spa</mat-icon>
+      <h2>Success!</h2>
+      <p>Welcome, <strong>{{form.value.fullName}}</strong>.</p>
+      <button mat-stroked-button class="reset-btn" (click)="isSubmitted = false; form.reset()">Go Back</button>
+    </div>
+  </div>
+</div>
